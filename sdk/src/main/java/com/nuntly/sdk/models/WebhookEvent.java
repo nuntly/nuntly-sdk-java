@@ -35,6 +35,9 @@ public sealed interface WebhookEvent
         MessageAgentTriggeredEvent,
         MessageSentEvent,
         MessageRejectedEvent,
+        DomainCreatedEvent,
+        DomainUpdatedEvent,
+        DomainDeletedEvent,
         UnknownWebhookEvent {
 
   /** Stable event identifier (e.g. {@code evt_123}). */

@@ -55,7 +55,8 @@ public record AgentMemoryRequest(
     }
 
     /**
-     * Sets {@code summary}; {@code null} leaves it unset. Use {@link #clearSummary()} to send null.
+     * A human-readable conversation summary. {@code null} leaves it unset. Use {@link
+     * #clearSummary()} to send null.
      */
     public Builder summary(String summary) {
       this.summary = JsonNullable.ofNullable(summary);

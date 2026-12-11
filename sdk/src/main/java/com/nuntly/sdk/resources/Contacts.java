@@ -6,11 +6,17 @@ import com.nuntly.sdk.resources.contacts.*;
 import java.util.*;
 
 public final class Contacts extends Resource {
+  private ContactsImports imports;
   private ContactsSegments segments;
   private ContactsTopics topics;
 
   public Contacts(NuntlyClient client) {
     super(client);
+  }
+
+  public ContactsImports imports() {
+    if (imports == null) imports = new ContactsImports(client);
+    return imports;
   }
 
   public ContactsSegments segments() {
@@ -23,7 +29,10 @@ public final class Contacts extends Resource {
     return topics;
   }
 
-  /** Create a contact. */
+  /**
+   * Adds a contact to your audience from an email address, with optional property values to
+   * personalize your broadcasts. Each address is unique.
+   */
   public ContactResponse create(CreateContactRequest body) {
     return create(body, RequestOptions.none());
   }
@@ -32,7 +41,10 @@ public final class Contacts extends Resource {
     return client.post("/contacts", body, ContactResponse.class, opts);
   }
 
-  /** Delete a contact. */
+  /**
+   * Removes a contact from your audience for good. Past broadcasts keep its address in their
+   * recipient list until your retention window ends.
+   */
   public IdResponse delete(String contactId) {
     return delete(contactId, RequestOptions.none());
   }
@@ -42,7 +54,10 @@ public final class Contacts extends Resource {
         "/contacts/" + pathParam("contactId", contactId) + "", IdResponse.class, opts);
   }
 
-  /** List the organization contacts. */
+  /**
+   * Lists the contacts of your organization, newest first, with their email address and dates.
+   * Retrieve a contact to read its property values.
+   */
   public CursorPage<ContactsResponseItem> list(ContactsListParams params) {
     return list(params, RequestOptions.none());
   }
@@ -62,7 +77,10 @@ public final class Contacts extends Resource {
     return list(ContactsListParams.builder().build(), opts);
   }
 
-  /** Retrieve one contact. */
+  /**
+   * Retrieves a contact with its email address, the dates it was added and last changed, and the
+   * property values used to personalize your broadcasts.
+   */
   public ContactResponse retrieve(String contactId) {
     return retrieve(contactId, RequestOptions.none());
   }
@@ -72,7 +90,10 @@ public final class Contacts extends Resource {
         "/contacts/" + pathParam("contactId", contactId) + "", ContactResponse.class, opts);
   }
 
-  /** Update a contact's properties. */
+  /**
+   * Changes the property values of a contact, or removes one with a null value. The email address
+   * of a contact cannot change after it is added.
+   */
   public IdResponse update(String contactId, UpdateContactRequest body) {
     return update(contactId, body, RequestOptions.none());
   }

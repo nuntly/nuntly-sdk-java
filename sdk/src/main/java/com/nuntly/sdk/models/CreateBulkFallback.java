@@ -14,6 +14,8 @@ import java.util.Optional;
  * @param replyTo The email address where replies should be sent. If a recipient replies, the
  *     response will go to this address instead of the sender's email address
  * @param subject The subject of the e-mail
+ * @param template The id or the alias of a transactional template to send. The subject then becomes
+ *     optional.
  * @param text The plaintext version of the email
  * @param html The HTML version of the email
  * @param headers The headers to add to the email
@@ -27,6 +29,7 @@ public record CreateBulkFallback(
     List<String> bcc,
     List<String> replyTo,
     Optional<String> subject,
+    Optional<String> template,
     Optional<String> text,
     Optional<String> html,
     Map<String, String> headers,
@@ -45,6 +48,7 @@ public record CreateBulkFallback(
     private List<String> bcc;
     private List<String> replyTo;
     private String subject;
+    private String template;
     private String text;
     private String html;
     private Map<String, String> headers;
@@ -90,6 +94,14 @@ public record CreateBulkFallback(
       return this;
     }
 
+    /**
+     * The id or the alias of a transactional template to send. The subject then becomes optional.
+     */
+    public Builder template(String template) {
+      this.template = template;
+      return this;
+    }
+
     /** The plaintext version of the email */
     public Builder text(String text) {
       this.text = text;
@@ -128,6 +140,7 @@ public record CreateBulkFallback(
           bcc,
           replyTo,
           Optional.ofNullable(subject),
+          Optional.ofNullable(template),
           Optional.ofNullable(text),
           Optional.ofNullable(html),
           headers,

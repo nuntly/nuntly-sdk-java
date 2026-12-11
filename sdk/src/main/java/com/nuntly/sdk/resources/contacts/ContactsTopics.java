@@ -10,7 +10,10 @@ public final class ContactsTopics extends Resource {
     super(client);
   }
 
-  /** List a contact's subscription state per topic. */
+  /**
+   * Lists every topic of your organization with whether a contact is subscribed to it, so you can
+   * show or manage its email preferences.
+   */
   public List<ContactTopicMembershipsResponseItem> list(String contactId) {
     return list(contactId, RequestOptions.none());
   }
@@ -23,7 +26,10 @@ public final class ContactsTopics extends Resource {
             opts));
   }
 
-  /** Subscribe or unsubscribe a contact from a topic. */
+  /**
+   * Subscribes a contact to a topic, or unsubscribes it. Broadcasts sent under a topic skip the
+   * contacts who unsubscribed from that topic.
+   */
   public SetContactTopicMembershipResponse update(
       String contactId, String topicId, SetContactTopicMembershipRequest body) {
     return update(contactId, topicId, body, RequestOptions.none());

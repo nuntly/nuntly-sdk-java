@@ -101,7 +101,9 @@ public record UpdateBroadcastRequest(
     }
 
     /**
-     * Sets {@code replyTo}; {@code null} leaves it unset. Use {@link #clearReplyTo()} to send null.
+     * The email address where replies should be sent. If a recipient replies, the response will go
+     * to this address instead of the sender's email address. {@code null} leaves it unset. Use
+     * {@link #clearReplyTo()} to send null.
      */
     public Builder replyTo(List<String> replyTo) {
       this.replyTo = JsonNullable.ofNullable(replyTo);

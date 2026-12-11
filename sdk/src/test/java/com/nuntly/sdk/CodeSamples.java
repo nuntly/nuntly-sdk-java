@@ -42,6 +42,22 @@ final class CodeSamples {
         nuntly.contacts().create(CreateContactRequest.builder().email("jane@example.com").build());
   }
 
+  static void createContactImport(Nuntly nuntly) {
+    var response =
+        nuntly
+            .contacts()
+            .imports()
+            .create(
+                CreateContactImportRequest.builder()
+                    .columnMapping(
+                        java.util.Map.of(
+                            "E-mail",
+                            new ContactImportColumnTarget.Email(),
+                            "Plan",
+                            ContactImportColumnTarget.Property.builder().name("plan").build()))
+                    .build());
+  }
+
   static void createContactProperty(Nuntly nuntly) {
     var response =
         nuntly
@@ -178,6 +194,10 @@ final class CodeSamples {
 
   static void listBroadcasts(Nuntly nuntly) {
     var response = nuntly.broadcasts().list();
+  }
+
+  static void listContactImports(Nuntly nuntly) {
+    var response = nuntly.contacts().imports().list();
   }
 
   static void listContactProperties(Nuntly nuntly) {
@@ -332,6 +352,10 @@ final class CodeSamples {
 
   static void retrieveContact(Nuntly nuntly) {
     var response = nuntly.contacts().retrieve("ct_01kabn43yqyxn2bx4ve84mczd3");
+  }
+
+  static void retrieveContactImport(Nuntly nuntly) {
+    var response = nuntly.contacts().imports().retrieve("ctimp_01kabn43yqyxn2bx4ve84mczd3");
   }
 
   static void retrieveContactProperty(Nuntly nuntly) {

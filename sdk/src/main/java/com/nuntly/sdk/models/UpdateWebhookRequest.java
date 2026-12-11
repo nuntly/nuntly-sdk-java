@@ -14,7 +14,8 @@ import java.util.Optional;
  * }</pre>
  *
  * @param name The name of the webhook
- * @param endpointUrl The endpoint URL of the webhook
+ * @param endpointUrl The endpoint URL of the webhook. Must be an `https://` URL whose hostname
+ *     contains a dot.
  * @param events The event types to subscribe to
  * @param status The status of the webhook.
  * @param rotateSecret If true, a new signing secret will be generated
@@ -43,7 +44,7 @@ public record UpdateWebhookRequest(
       return this;
     }
 
-    /** The endpoint URL of the webhook */
+    /** The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot. */
     public Builder endpointUrl(String endpointUrl) {
       this.endpointUrl = endpointUrl;
       return this;

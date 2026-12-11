@@ -17,7 +17,10 @@ public final class Topics extends Resource {
     return memberships;
   }
 
-  /** Create a topic. */
+  /**
+   * Creates a topic, such as a newsletter or product updates, that contacts can unsubscribe from
+   * without leaving your other emails. All start subscribed.
+   */
   public TopicResponse create(CreateTopicRequest body) {
     return create(body, RequestOptions.none());
   }
@@ -26,7 +29,10 @@ public final class Topics extends Resource {
     return client.post("/topics", body, TopicResponse.class, opts);
   }
 
-  /** Delete a topic. */
+  /**
+   * Deletes a topic. Refused while a contact is unsubscribed from it, or until every broadcast that
+   * uses the topic is sent or failed.
+   */
   public IdResponse delete(String topicId) {
     return delete(topicId, RequestOptions.none());
   }
@@ -35,7 +41,10 @@ public final class Topics extends Resource {
     return client.delete("/topics/" + pathParam("topicId", topicId) + "", IdResponse.class, opts);
   }
 
-  /** List the organization topics. */
+  /**
+   * Lists your topics, newest first. Topics let contacts unsubscribe from one kind of email, such
+   * as a newsletter, and keep getting the others.
+   */
   public CursorPage<TopicsResponseItem> list(TopicsListParams params) {
     return list(params, RequestOptions.none());
   }
@@ -55,7 +64,10 @@ public final class Topics extends Resource {
     return list(TopicsListParams.builder().build(), opts);
   }
 
-  /** Retrieve one topic. */
+  /**
+   * Retrieves a topic with its name and the dates it was created and last changed. List its
+   * memberships to see who unsubscribed from it.
+   */
   public TopicResponse retrieve(String topicId) {
     return retrieve(topicId, RequestOptions.none());
   }
@@ -64,7 +76,10 @@ public final class Topics extends Resource {
     return client.get("/topics/" + pathParam("topicId", topicId) + "", TopicResponse.class, opts);
   }
 
-  /** Rename a topic. */
+  /**
+   * Renames a topic. Each topic name is unique in your organization, so a name already used by
+   * another topic is refused. Subscriptions are kept.
+   */
   public IdResponse update(String topicId, UpdateTopicRequest body) {
     return update(topicId, body, RequestOptions.none());
   }

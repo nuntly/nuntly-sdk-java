@@ -11,8 +11,8 @@ public final class TopicsMemberships extends Resource {
   }
 
   /**
-   * List a topic's explicit membership records only. A contact without one is subscribed by
-   * default.
+   * Lists the contacts with a subscription state set for a topic, subscribed or unsubscribed. Every
+   * other contact is subscribed to the topic by default.
    */
   public CursorPage<TopicMembershipsResponseItem> list(
       String topicId, TopicsMembershipsListParams params) {

@@ -17,7 +17,10 @@ public final class Templates extends Resource {
     return versions;
   }
 
-  /** Create a template. */
+  /**
+   * Creates a template for a broadcast or a transactional email, with a name and an optional alias.
+   * Write its content as versions, then publish one.
+   */
   public TemplateResponse create(CreateTemplateRequest body) {
     return create(body, RequestOptions.none());
   }
@@ -26,7 +29,10 @@ public final class Templates extends Resource {
     return client.post("/templates", body, TemplateResponse.class, opts);
   }
 
-  /** Delete a template and its versions. */
+  /**
+   * Deletes a template and all its versions. Refused once any broadcast, sent ones included, uses
+   * the template or one of its versions.
+   */
   public IdResponse delete(String templateId) {
     return delete(templateId, RequestOptions.none());
   }
@@ -36,7 +42,10 @@ public final class Templates extends Resource {
         "/templates/" + pathParam("templateId", templateId) + "", IdResponse.class, opts);
   }
 
-  /** List the organization templates. */
+  /**
+   * Lists the templates of your organization, newest first, with their name, type, alias and
+   * whether a version has been published yet.
+   */
   public CursorPage<TemplatesResponseItem> list(TemplatesListParams params) {
     return list(params, RequestOptions.none());
   }
@@ -56,7 +65,10 @@ public final class Templates extends Resource {
     return list(TemplatesListParams.builder().build(), opts);
   }
 
-  /** Retrieve one template. */
+  /**
+   * Retrieves a template with its name, its type, broadcast or transactional, its optional alias,
+   * and whether a version has been published yet.
+   */
   public TemplateResponse retrieve(String templateId) {
     return retrieve(templateId, RequestOptions.none());
   }
@@ -66,7 +78,10 @@ public final class Templates extends Resource {
         "/templates/" + pathParam("templateId", templateId) + "", TemplateResponse.class, opts);
   }
 
-  /** Rename a template. */
+  /**
+   * Renames a template, or sets, changes or removes the alias you use to send it. An alias already
+   * used by another template is refused.
+   */
   public IdResponse update(String templateId, UpdateTemplateRequest body) {
     return update(templateId, body, RequestOptions.none());
   }

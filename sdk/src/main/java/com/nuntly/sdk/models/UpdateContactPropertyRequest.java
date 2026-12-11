@@ -25,8 +25,8 @@ public record UpdateContactPropertyRequest(
     private JsonNullable<Object> defaultValue = JsonNullable.absent();
 
     /**
-     * Sets {@code description}; {@code null} leaves it unset. Use {@link #clearDescription()} to
-     * send null.
+     * An optional description of the property. {@code null} leaves it unset. Use {@link
+     * #clearDescription()} to send null.
      */
     public Builder description(String description) {
       this.description = JsonNullable.ofNullable(description);

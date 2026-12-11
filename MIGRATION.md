@@ -31,7 +31,7 @@ These changes can break 1.x code. The [TypeScript migration guide](https://githu
 
 ### New in 2.0.0 (no change needed)
 
-- Every resource method has an overload that takes a `RequestOptions` last (timeout, maximum retries, headers), as the TypeScript methods take `options`: `nuntly.emails().retrieve(id, RequestOptions.builder().timeout(Duration.ofSeconds(10)).build())`. The eight methods that send an idempotency key take an `IdempotentRequestOptions` there instead.
+- Every resource method has an overload that takes a `RequestOptions` last (timeout, maximum retries, headers), as the TypeScript methods take `options`: `nuntly.emails().retrieve(id, RequestOptions.builder().timeout(Duration.ofSeconds(10)).build())`. The methods that send an idempotency key take an `IdempotentRequestOptions` there instead.
 - The broadcast resources.
 - The `inboxId`, `threadId`, `format` (a list of the `MessageContentQueryFormat` enum, sent as `format=html`; an empty list or a `null` element throws `NuntlyError`) and `markRead` (a `Boolean`) query parameters on the agent memory, message content and thread `retrieve` methods, passed in a params record such as `ThreadsRetrieveParams.builder().markRead(true).build()` or `MessagesContentRetrieveParams.builder().format(List.of(MessageContentQueryFormat.HTML)).build()`. The path-only overloads keep compiling.
 - An `Idempotency-Key` on broadcast and inbox creation.

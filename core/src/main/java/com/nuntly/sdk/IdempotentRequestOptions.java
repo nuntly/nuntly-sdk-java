@@ -8,7 +8,7 @@ import java.util.Optional;
  * Options of the methods whose endpoint deduplicates requests by {@code Idempotency-Key}: {@code
  * emails().send()}, {@code emails().bulk().send()}, {@code messages().reply()}, {@code
  * messages().forward()}, {@code inboxes().messages().send()}, {@code inboxes().create()}, {@code
- * broadcasts().create()} and {@code broadcasts().send()}.
+ * broadcasts().create()}, {@code broadcasts().send()} and {@code contacts().imports().create()}.
  */
 public record IdempotentRequestOptions(
     Optional<Duration> timeout,

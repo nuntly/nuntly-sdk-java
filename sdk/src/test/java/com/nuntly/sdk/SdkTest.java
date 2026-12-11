@@ -21,7 +21,7 @@ class SdkTest {
 
     assertEquals("hello@nuntly.com", req.from());
     assertEquals(List.of("user@example.com"), req.to());
-    assertEquals("Welcome", req.subject());
+    assertEquals(Optional.of("Welcome"), req.subject());
     assertEquals(Optional.of("<h1>Hi</h1>"), req.html());
     // Collection fields are nullable, not wrapped in Optional (Effective Java item 55).
     assertNull(req.cc());
@@ -165,6 +165,8 @@ class SdkTest {
             null,
             null,
             null,
+            Optional.empty(),
+            Optional.empty(),
             Optional.empty(),
             "2026-01-01T00:00:00Z");
 

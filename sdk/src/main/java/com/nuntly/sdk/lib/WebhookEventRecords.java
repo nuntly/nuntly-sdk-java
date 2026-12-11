@@ -1,5 +1,8 @@
 package com.nuntly.sdk.lib;
 
+import com.nuntly.sdk.models.DomainCreatedEvent;
+import com.nuntly.sdk.models.DomainDeletedEvent;
+import com.nuntly.sdk.models.DomainUpdatedEvent;
 import com.nuntly.sdk.models.EmailBouncedEvent;
 import com.nuntly.sdk.models.EmailClickedEvent;
 import com.nuntly.sdk.models.EmailComplainedEvent;
@@ -33,7 +36,10 @@ final class WebhookEventRecords {
           Map.entry("message.security.flagged", MessageSecurityFlaggedEvent.class),
           Map.entry("message.agent.triggered", MessageAgentTriggeredEvent.class),
           Map.entry("message.sent", MessageSentEvent.class),
-          Map.entry("message.rejected", MessageRejectedEvent.class));
+          Map.entry("message.rejected", MessageRejectedEvent.class),
+          Map.entry("domain.created", DomainCreatedEvent.class),
+          Map.entry("domain.updated", DomainUpdatedEvent.class),
+          Map.entry("domain.deleted", DomainDeletedEvent.class));
 
   private WebhookEventRecords() {}
 }

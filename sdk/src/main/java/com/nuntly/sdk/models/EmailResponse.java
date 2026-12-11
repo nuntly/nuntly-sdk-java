@@ -15,7 +15,8 @@ import java.util.Optional;
  * @param to The primary recipient(s) of the email
  * @param cc The carbon copy recipient(s) of the email
  * @param bcc The blind carbon copy recipient(s) of the email
- * @param status The status of the email.
+ * @param status The status of the email. See https://nuntly.com/docs/guides/email-status for how it
+ *     is derived when an email has several recipients.
  * @param statusReason May provide more informations about the status
  * @param subject The subject of the e-mail
  * @param replyTo The email address where replies should be sent. If a recipient replies, the
@@ -25,6 +26,8 @@ import java.util.Optional;
  * @param attachments The attachements
  * @param variables The variables for the template
  * @param scheduledAt The date at which the email is scheduled to be sent
+ * @param templateId The template the email was sent from
+ * @param templateVersionId The template content version the email was sent from
  * @param createdAt Date at which the object was created (ISO 8601 format)
  */
 public record EmailResponse(
@@ -45,6 +48,8 @@ public record EmailResponse(
     List<AttachmentsItem> attachments,
     @JsonAdapter(ExplicitNullTypeAdapterFactory.MapNullValues.class) Map<String, Object> variables,
     Optional<String> scheduledAt,
+    Optional<String> templateId,
+    Optional<String> templateVersionId,
     String createdAt) {
 
   /**

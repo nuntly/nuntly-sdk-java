@@ -22,7 +22,10 @@ public record UpdateInboxRequest(JsonNullable<String> name) {
   public static final class Builder {
     private JsonNullable<String> name = JsonNullable.absent();
 
-    /** Sets {@code name}; {@code null} leaves it unset. Use {@link #clearName()} to send null. */
+    /**
+     * The display name of the inbox. {@code null} leaves it unset. Use {@link #clearName()} to send
+     * null.
+     */
     public Builder name(String name) {
       this.name = JsonNullable.ofNullable(name);
       return this;

@@ -32,8 +32,8 @@ public record UpdateNamespaceRequest(Optional<String> name, JsonNullable<String>
     }
 
     /**
-     * Sets {@code externalId}; {@code null} leaves it unset. Use {@link #clearExternalId()} to send
-     * null.
+     * An optional external identifier for the namespace. {@code null} leaves it unset. Use {@link
+     * #clearExternalId()} to send null.
      */
     public Builder externalId(String externalId) {
       this.externalId = JsonNullable.ofNullable(externalId);
