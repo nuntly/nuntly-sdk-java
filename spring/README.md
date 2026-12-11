@@ -8,7 +8,7 @@ Adds a single `Nuntly` bean to the application context, configurable via `applic
 
 ```kotlin
 dependencies {
-    implementation("com.nuntly:nuntly-java-spring:2.1.0")
+    implementation("com.nuntly:nuntly-java-spring:2.2.0")
 }
 ```
 

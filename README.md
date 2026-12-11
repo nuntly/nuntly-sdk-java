@@ -15,7 +15,7 @@ The official Java 21 SDK for [Nuntly](https://nuntly.com), the developer-first e
 
 ```kotlin
 dependencies {
-    implementation("com.nuntly:nuntly-java:2.1.0")
+    implementation("com.nuntly:nuntly-java:2.2.0")
 }
 ```
 
@@ -23,7 +23,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'com.nuntly:nuntly-java:2.1.0'
+    implementation 'com.nuntly:nuntly-java:2.2.0'
 }
 ```
 
@@ -33,7 +33,7 @@ dependencies {
 <dependency>
     <groupId>com.nuntly</groupId>
     <artifactId>nuntly-java</artifactId>
-    <version>2.1.0</version>
+    <version>2.2.0</version>
 </dependency>
 ```
 
@@ -274,7 +274,7 @@ A separate auto-configuration starter wires `Nuntly` as a bean and binds setting
 
 ```kotlin
 dependencies {
-    implementation("com.nuntly:nuntly-java-spring:2.1.0")
+    implementation("com.nuntly:nuntly-java-spring:2.2.0")
 }
 ```
 
