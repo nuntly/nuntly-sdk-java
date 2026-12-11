@@ -50,8 +50,8 @@ public record CreateContactPropertyRequest(
     }
 
     /**
-     * Sets {@code description}; {@code null} leaves it unset. Use {@link #clearDescription()} to
-     * send null.
+     * An optional description of the property. {@code null} leaves it unset. Use {@link
+     * #clearDescription()} to send null.
      */
     public Builder description(String description) {
       this.description = JsonNullable.ofNullable(description);
@@ -65,8 +65,8 @@ public record CreateContactPropertyRequest(
     }
 
     /**
-     * Sets {@code defaultValue}; {@code null} leaves it unset. Use {@link #clearDefaultValue()} to
-     * send null.
+     * Applied to new contacts that omit this property. {@code null} leaves it unset. Use {@link
+     * #clearDefaultValue()} to send null.
      */
     public Builder defaultValue(Object defaultValue) {
       this.defaultValue = JsonNullable.ofNullable(defaultValue);

@@ -15,7 +15,7 @@ The official Java 21 SDK for [Nuntly](https://nuntly.com), the developer-first e
 
 ```kotlin
 dependencies {
-    implementation("com.nuntly:nuntly-java:2.0.0")
+    implementation("com.nuntly:nuntly-java:2.1.0")
 }
 ```
 
@@ -23,7 +23,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'com.nuntly:nuntly-java:2.0.0'
+    implementation 'com.nuntly:nuntly-java:2.1.0'
 }
 ```
 
@@ -33,7 +33,7 @@ dependencies {
 <dependency>
     <groupId>com.nuntly</groupId>
     <artifactId>nuntly-java</artifactId>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 
@@ -139,7 +139,7 @@ var nuntly = Nuntly.create(ClientOptions.builder()
 A failed request is retried up to `maxRetries` times (2 by default) on a 408, a 429, a 500, a 502, a 503, a 504 or an `IOException` (connection reset, timeout). The first retry waits 375 to 500 ms and each later one twice as long, up to 8 s (`BackoffStrategy.DEFAULT`: 500 ms initial interval, exponent 2, jitter that shortens each delay to 75% to 100% of it).
 
 - A 409 is retried only when the API sends `x-should-retry: true`, as on `idempotency_key_in_progress`: the first attempt of a keyed send still holds the key, and the retry gets its stored response. Any other conflict, such as `contact_already_exists`, does not resolve on its own.
-- A `POST` or a `PATCH` is retried only on a 429, so a retry cannot create a duplicate. The exception is the methods the API deduplicates by `Idempotency-Key`: `emails().send()`, `emails().bulk().send()`, `messages().reply()`, `messages().forward()`, `inboxes().messages().send()`, `inboxes().create()`, `broadcasts().create()` and `broadcasts().send()` send your key or generate one, and are also retried on a 408, a 5xx or an `IOException`. An `Idempotency-Key` header on another request does not change its retries.
+- A `POST` or a `PATCH` is retried only on a 429, so a retry cannot create a duplicate. The exception is the methods the API deduplicates by `Idempotency-Key`: `emails().send()`, `emails().bulk().send()`, `messages().reply()`, `messages().forward()`, `inboxes().messages().send()`, `inboxes().create()`, `broadcasts().create()`, `broadcasts().send()` and `contacts().imports().create()` send your key or generate one, and are also retried on a 408, a 5xx or an `IOException`. An `Idempotency-Key` header on another request does not change its retries.
 - A server-sent `x-should-retry: true|false` overrides these rules. A `Retry-After` (seconds, decimals allowed, or an HTTP-date) on any response replaces the backoff delay; above 60 s the SDK does not wait and throws the error for that response at once, with `RateLimitError.retryAfter()` set on a 429.
 - An exception thrown by a hook is never retried.
 
@@ -274,7 +274,7 @@ A separate auto-configuration starter wires `Nuntly` as a bean and binds setting
 
 ```kotlin
 dependencies {
-    implementation("com.nuntly:nuntly-java-spring:2.0.0")
+    implementation("com.nuntly:nuntly-java-spring:2.1.0")
 }
 ```
 

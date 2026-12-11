@@ -10,7 +10,10 @@ public final class SegmentsMembers extends Resource {
     super(client);
   }
 
-  /** List the members of a segment. */
+  /**
+   * Lists the contacts in a segment, most recently added first. These are the contacts a broadcast
+   * sent to this segment will reach.
+   */
   public CursorPage<SegmentMembersResponseItem> list(
       String segmentId, SegmentsMembersListParams params) {
     return list(segmentId, params, RequestOptions.none());

@@ -17,7 +17,10 @@ public final class Segments extends Resource {
     return members;
   }
 
-  /** Create an organization-level static segment. */
+  /**
+   * Creates a segment, a named group of contacts such as beta users or VIP customers. Add contacts
+   * to it, then send a broadcast to that group only.
+   */
   public SegmentResponse create(CreateSegmentRequest body) {
     return create(body, RequestOptions.none());
   }
@@ -26,7 +29,10 @@ public final class Segments extends Resource {
     return client.post("/segments", body, SegmentResponse.class, opts);
   }
 
-  /** Delete a segment. */
+  /**
+   * Deletes a segment and empties it, without deleting its contacts. Refused until every broadcast
+   * that targets the segment is sent or failed.
+   */
   public IdResponse delete(String segmentId) {
     return delete(segmentId, RequestOptions.none());
   }
@@ -36,7 +42,10 @@ public final class Segments extends Resource {
         "/segments/" + pathParam("segmentId", segmentId) + "", IdResponse.class, opts);
   }
 
-  /** List the organization segments. */
+  /**
+   * Lists the segments of your organization, newest first. A segment lets a broadcast reach one
+   * group of contacts instead of your whole audience.
+   */
   public CursorPage<SegmentsResponseItem> list(SegmentsListParams params) {
     return list(params, RequestOptions.none());
   }
@@ -56,7 +65,10 @@ public final class Segments extends Resource {
     return list(SegmentsListParams.builder().build(), opts);
   }
 
-  /** Retrieve one segment. */
+  /**
+   * Retrieves a segment with its name and the dates it was created and last changed. List its
+   * members to see which contacts a broadcast would reach.
+   */
   public SegmentResponse retrieve(String segmentId) {
     return retrieve(segmentId, RequestOptions.none());
   }
@@ -66,7 +78,10 @@ public final class Segments extends Resource {
         "/segments/" + pathParam("segmentId", segmentId) + "", SegmentResponse.class, opts);
   }
 
-  /** Rename a segment. */
+  /**
+   * Renames a segment. Each segment name is unique in your organization, so a name already used by
+   * another segment is refused. Its members are kept.
+   */
   public IdResponse update(String segmentId, UpdateSegmentRequest body) {
     return update(segmentId, body, RequestOptions.none());
   }

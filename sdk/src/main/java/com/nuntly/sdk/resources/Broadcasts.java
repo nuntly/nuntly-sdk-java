@@ -17,7 +17,10 @@ public final class Broadcasts extends Resource {
     return recipients;
   }
 
-  /** Create a broadcast for your contacts. */
+  /**
+   * Creates a draft broadcast to email your contacts: pick a sender on a verified domain, a
+   * template, a subject and an audience. Nothing is sent yet.
+   */
   public BroadcastResponse create(CreateBroadcastRequest body) {
     return create(body, IdempotentRequestOptions.none());
   }
@@ -26,7 +29,10 @@ public final class Broadcasts extends Resource {
     return postIdempotent("/broadcasts", body, BroadcastResponse.class, opts);
   }
 
-  /** Delete a draft, scheduled, or failed broadcast. */
+  /**
+   * Deletes a draft, scheduled or failed broadcast. A broadcast that is sending or already sent
+   * stays in your history and cannot be deleted.
+   */
   public IdResponse delete(String broadcastId) {
     return delete(broadcastId, RequestOptions.none());
   }
@@ -36,7 +42,10 @@ public final class Broadcasts extends Resource {
         "/broadcasts/" + pathParam("broadcastId", broadcastId) + "", IdResponse.class, opts);
   }
 
-  /** List the organization broadcasts. */
+  /**
+   * Lists your broadcasts, newest first, to follow what is still a draft, what is scheduled, what
+   * is sending and what has already been sent.
+   */
   public CursorPage<BroadcastsResponseItem> list(BroadcastsListParams params) {
     return list(params, RequestOptions.none());
   }
@@ -56,7 +65,10 @@ public final class Broadcasts extends Resource {
     return list(BroadcastsListParams.builder().build(), opts);
   }
 
-  /** Retrieve a broadcast and its status. */
+  /**
+   * Retrieves a broadcast to check where it stands: its status and since when, its sender, subject,
+   * template, audience and personalization values.
+   */
   public BroadcastResponse retrieve(String broadcastId) {
     return retrieve(broadcastId, RequestOptions.none());
   }
@@ -66,7 +78,10 @@ public final class Broadcasts extends Resource {
         "/broadcasts/" + pathParam("broadcastId", broadcastId) + "", BroadcastResponse.class, opts);
   }
 
-  /** Send a broadcast now or schedule it. */
+  /**
+   * Sends a broadcast to its audience right away, or schedules it for a later date. The request
+   * returns as soon as the send is accepted.
+   */
   public SendBroadcastResponse send(String broadcastId) {
     return send(broadcastId, (SendBroadcastRequest) null);
   }
@@ -75,7 +90,10 @@ public final class Broadcasts extends Resource {
     return send(broadcastId, (SendBroadcastRequest) null, opts);
   }
 
-  /** Send a broadcast now or schedule it. */
+  /**
+   * Sends a broadcast to its audience right away, or schedules it for a later date. The request
+   * returns as soon as the send is accepted.
+   */
   public SendBroadcastResponse send(String broadcastId, SendBroadcastRequest body) {
     return send(broadcastId, body, IdempotentRequestOptions.none());
   }
@@ -89,7 +107,10 @@ public final class Broadcasts extends Resource {
         opts);
   }
 
-  /** Edit a draft or scheduled broadcast. */
+  /**
+   * Changes the sender, name, subject, template, audience or personalization of a draft or
+   * scheduled broadcast, or moves a scheduled one back to draft.
+   */
   public IdResponse update(String broadcastId, UpdateBroadcastRequest body) {
     return update(broadcastId, body, RequestOptions.none());
   }

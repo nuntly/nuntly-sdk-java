@@ -41,7 +41,8 @@ public record UpdateThreadRequest(
     }
 
     /**
-     * Sets {@code agentId}; {@code null} leaves it unset. Use {@link #clearAgentId()} to send null.
+     * The AI agent identifier. {@code null} leaves it unset. Use {@link #clearAgentId()} to send
+     * null.
      */
     public Builder agentId(String agentId) {
       this.agentId = JsonNullable.ofNullable(agentId);

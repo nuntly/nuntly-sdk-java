@@ -14,6 +14,9 @@ import com.google.gson.JsonIOException;
 import com.google.gson.annotations.JsonAdapter;
 import com.nuntly.sdk.NuntlyClient;
 import com.nuntly.sdk.OpenEnumTypeAdapterFactory;
+import com.nuntly.sdk.models.DnsRecordGroup;
+import com.nuntly.sdk.models.DomainSendingStatus;
+import com.nuntly.sdk.models.DomainUpdatedEvent;
 import com.nuntly.sdk.models.EmailDeliveredEvent;
 import com.nuntly.sdk.models.MessageReceivedEvent;
 import com.nuntly.sdk.models.UnknownWebhookEvent;
@@ -70,6 +73,27 @@ class WebhookTest {
     assertEquals("evt_in_1", received.id());
     assertEquals("imsg_1", received.data().messageId());
     assertEquals("dom_1", received.data().domainId());
+  }
+
+  @Test
+  void decodesDomainEventDataForDomainEvents() throws Exception {
+    var domainPayload =
+        "{\"id\":\"evt_dns_1\",\"createdAt\":\"2026-03-29T00:00:02.000Z\","
+            + "\"type\":\"domain.updated\","
+            + "\"data\":{\"id\":\"dns_1\",\"name\":\"example.com\",\"status\":\"success\","
+            + "\"sending\":true,\"sendingStatus\":\"paused\",\"receivingStatus\":\"disabled\","
+            + "\"records\":[{\"name\":\"_dmarc\",\"fullname\":\"_dmarc.example.com\","
+            + "\"recordType\":\"TXT\",\"ttl\":\"Auto\",\"group\":\"DMARC\","
+            + "\"value\":\"v=DMARC1; p=none;\",\"status\":\"success\"}],"
+            + "\"orgId\":\"org_1\"}}";
+    var ts = System.currentTimeMillis() / 1000L;
+    var event = Webhook.verify(domainPayload, header(domainPayload, SECRET, ts), SECRET);
+    var updated = assertInstanceOf(DomainUpdatedEvent.class, event);
+    assertEquals("domain.updated", updated.type());
+    assertEquals("evt_dns_1", updated.id());
+    assertEquals(DomainSendingStatus.PAUSED, updated.data().sendingStatus());
+    assertEquals("org_1", updated.data().orgId());
+    assertEquals(DnsRecordGroup.DMARC, updated.data().records().get(0).group());
   }
 
   @Test

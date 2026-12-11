@@ -27,6 +27,8 @@ import java.util.Optional;
  * @param replyTo The email address where replies should be sent. If a recipient replies, the
  *     response will go to this address instead of the sender's email address
  * @param subject The subject of the e-mail
+ * @param template The id or the alias of a transactional template to send. The subject then becomes
+ *     optional.
  * @param text The plaintext version of the email
  * @param html The HTML version of the email
  * @param headers The headers to add to the email
@@ -41,7 +43,8 @@ public record CreateEmailRequest(
     List<String> cc,
     List<String> bcc,
     List<String> replyTo,
-    String subject,
+    Optional<String> subject,
+    Optional<String> template,
     Optional<String> text,
     Optional<String> html,
     Map<String, String> headers,
@@ -61,6 +64,7 @@ public record CreateEmailRequest(
     private List<String> bcc;
     private List<String> replyTo;
     private String subject;
+    private String template;
     private String text;
     private String html;
     private Map<String, String> headers;
@@ -105,6 +109,14 @@ public record CreateEmailRequest(
     /** The subject of the e-mail */
     public Builder subject(String subject) {
       this.subject = subject;
+      return this;
+    }
+
+    /**
+     * The id or the alias of a transactional template to send. The subject then becomes optional.
+     */
+    public Builder template(String template) {
+      this.template = template;
       return this;
     }
 
@@ -157,7 +169,8 @@ public record CreateEmailRequest(
           cc,
           bcc,
           replyTo,
-          subject,
+          Optional.ofNullable(subject),
+          Optional.ofNullable(template),
           Optional.ofNullable(text),
           Optional.ofNullable(html),
           headers,

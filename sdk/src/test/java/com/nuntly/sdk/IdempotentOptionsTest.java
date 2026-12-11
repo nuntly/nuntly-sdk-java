@@ -21,6 +21,7 @@ class IdempotentOptionsTest {
       Set.of(
           "Broadcasts.create",
           "Broadcasts.send",
+          "ContactsImports.create",
           "EmailsBulk.send",
           "Emails.send",
           "Inboxes.create",

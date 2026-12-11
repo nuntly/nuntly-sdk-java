@@ -16,7 +16,10 @@ public final class TemplatesVersions extends Resource {
     return content;
   }
 
-  /** Create a draft version of a template. */
+  /**
+   * Writes new content for a template as a draft version: subject, HTML, optional text and the
+   * variables it uses. Publish it when it is ready.
+   */
   public TemplateVersionResponse create(String templateId, CreateTemplateVersionRequest body) {
     return create(templateId, body, RequestOptions.none());
   }
@@ -30,7 +33,10 @@ public final class TemplatesVersions extends Resource {
         opts);
   }
 
-  /** List the versions of a template. */
+  /**
+   * Lists the versions of a template, newest first, to compare drafts with the published version
+   * and see when each one was published.
+   */
   public CursorPage<TemplateVersionsResponseItem> list(
       String templateId, TemplatesVersionsListParams params) {
     return list(templateId, params, RequestOptions.none());
@@ -56,7 +62,10 @@ public final class TemplatesVersions extends Resource {
     return list(templateId, TemplatesVersionsListParams.builder().build(), opts);
   }
 
-  /** Publish a draft template version. */
+  /**
+   * Publishes a draft version so new broadcasts and new sends of the template use it. Its content
+   * is checked first, and a version that fails is refused.
+   */
   public TemplateVersionIdResponse publish(String templateId, String versionId) {
     return publish(templateId, versionId, RequestOptions.none());
   }
@@ -74,7 +83,10 @@ public final class TemplatesVersions extends Resource {
         opts);
   }
 
-  /** Retrieve one content version. */
+  /**
+   * Retrieves a template version with its subject, its status, its variables and the date it was
+   * published. Download its HTML and text separately.
+   */
   public TemplateVersionResponse retrieve(String templateId, String versionId) {
     return retrieve(templateId, versionId, RequestOptions.none());
   }

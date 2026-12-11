@@ -30,7 +30,13 @@ public enum WebhookEventType {
   @SerializedName("message.sent")
   MESSAGE_SENT("message.sent"),
   @SerializedName("message.rejected")
-  MESSAGE_REJECTED("message.rejected");
+  MESSAGE_REJECTED("message.rejected"),
+  @SerializedName("domain.created")
+  DOMAIN_CREATED("domain.created"),
+  @SerializedName("domain.updated")
+  DOMAIN_UPDATED("domain.updated"),
+  @SerializedName("domain.deleted")
+  DOMAIN_DELETED("domain.deleted");
 
   private final String value;
 

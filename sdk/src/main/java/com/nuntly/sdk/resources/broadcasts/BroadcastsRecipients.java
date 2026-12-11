@@ -10,7 +10,10 @@ public final class BroadcastsRecipients extends Resource {
     super(client);
   }
 
-  /** List the recipients of a broadcast. */
+  /**
+   * Lists who a broadcast was sent to and what happened to each message, newest first, so you can
+   * follow delivery once the broadcast goes out.
+   */
   public CursorPage<BroadcastRecipientsResponseItem> list(
       String broadcastId, BroadcastsRecipientsListParams params) {
     return list(broadcastId, params, RequestOptions.none());
