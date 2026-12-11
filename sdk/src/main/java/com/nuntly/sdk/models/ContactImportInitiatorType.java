@@ -10,6 +10,8 @@ public enum ContactImportInitiatorType {
   API_KEY("api_key"),
   @SerializedName("user")
   USER("user"),
+  @SerializedName("connected_app")
+  CONNECTED_APP("connected_app"),
   /** A value this SDK version does not know yet; {@link #value()} returns null. */
   UNKNOWN(null);
 
