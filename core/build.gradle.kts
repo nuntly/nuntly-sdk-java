@@ -17,7 +17,7 @@ spotless {
 }
 
 group = "com.nuntly"
-version = "2.2.0"
+version = "2.3.0"
 
 mavenPublishing {
     publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
