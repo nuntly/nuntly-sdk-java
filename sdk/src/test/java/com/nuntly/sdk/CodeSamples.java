@@ -317,6 +317,21 @@ final class CodeSamples {
             .remove("ct_01kabn43yqyxn2bx4ve84mczd3", "seg_01kabn43yqyxn2bx4ve84mczd3");
   }
 
+  static void renderTemplate(Nuntly nuntly) {
+    var response =
+        nuntly
+            .templates()
+            .render(
+                "tpl_01kabn43yqyxn2bx4ve84mczd3",
+                RenderTemplateRequest.builder()
+                    .subject("Verify your email address")
+                    .html(
+                        "<h1>Welcome</h1><p>Thank you for signing up! Please verify your email"
+                            + " address.</p>")
+                    .text("Thank you for signing up! Please verify your email address.")
+                    .build());
+  }
+
   static void replayWebhookEvent(Nuntly nuntly) {
     nuntly
         .webhooks()

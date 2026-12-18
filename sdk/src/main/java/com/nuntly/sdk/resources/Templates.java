@@ -66,6 +66,23 @@ public final class Templates extends Resource {
   }
 
   /**
+   * Renders content for a template with sample values, without storing it, and lists every refusal
+   * a version with that content would get. Use made-up sample values.
+   */
+  public RenderTemplateResponse render(String templateId, RenderTemplateRequest body) {
+    return render(templateId, body, RequestOptions.none());
+  }
+
+  public RenderTemplateResponse render(
+      String templateId, RenderTemplateRequest body, RequestOptions opts) {
+    return client.post(
+        "/templates/" + pathParam("templateId", templateId) + "/render",
+        body,
+        RenderTemplateResponse.class,
+        opts);
+  }
+
+  /**
    * Retrieves a template with its name, its type, broadcast or transactional, its optional alias,
    * and whether a version has been published yet.
    */
