@@ -26,6 +26,8 @@ public enum BounceDetailBounceSubType {
   CONTENT_REJECTED("ContentRejected"),
   @SerializedName("AttachmentRejected")
   ATTACHMENT_REJECTED("AttachmentRejected"),
+  @SerializedName("AutoReply")
+  AUTO_REPLY("AutoReply"),
   /** A value this SDK version does not know yet; {@link #value()} returns null. */
   UNKNOWN(null);
 
